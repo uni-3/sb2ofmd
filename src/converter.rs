@@ -76,9 +76,12 @@ fn convert_inline(line: &str, download_images: bool) -> String {
                     caps[0].to_string()
                 }
             } else {
-                // ダウンロードしない場合は外部画像のリンクにする
-                // 例: ![](URL)
-                format!("![]({})", url)
+                // ダウンロードしない場合は直接表示可能な画像URLに変換
+                if let Some(id) = downloader::extract_gyazo_id(url) {
+                    format!("![](https://i.gyazo.com/{}.png)", id)
+                } else {
+                    format!("![]({})", url)
+                }
             }
         })
         .to_string();
@@ -435,7 +438,7 @@ mod tests {
         assert!(result.contains("title: \"テストページ\""));
         assert!(result.contains("本文テキスト"));
         // ダウンロードしない場合は外部画像リンクが出力される
-        assert!(result.contains("![](https://gyazo.com/abc123def456abc123def456abc123de)"));
+        assert!(result.contains("![](https://i.gyazo.com/abc123def456abc123def456abc123de.png)"));
         assert!(result.contains("- インデント項目"));
         assert!(result.contains("**太字テスト**"));
         assert!(result.contains("$E=mc^2$"));
