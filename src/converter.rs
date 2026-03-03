@@ -264,6 +264,19 @@ pub fn convert_page(
 
         output.push_str(&converted);
         output.push('\n');
+
+        // 平文行の後に空行を挿入（Obsidian で改行を反映させるため）
+        // リスト項目・見出し・画像・空行は対象外
+        if !converted.is_empty()
+            && !converted.starts_with("- ")
+            && !converted.trim_start().starts_with("- ")
+            && !converted.starts_with("**")
+            && !converted.starts_with("![")
+            && !converted.starts_with('#')
+        {
+            output.push('\n');
+        }
+
         i += 1;
     }
 
@@ -436,7 +449,8 @@ mod tests {
         );
         assert!(result.starts_with("---\n"));
         assert!(result.contains("title: \"テストページ\""));
-        assert!(result.contains("本文テキスト"));
+        // 平文行の後に空行が挿入されていることを確認
+        assert!(result.contains("本文テキスト\n\n"));
         // ダウンロードしない場合は外部画像リンクが出力される
         assert!(result.contains("![](https://i.gyazo.com/abc123def456abc123def456abc123de.png)"));
         assert!(result.contains("- インデント項目"));
@@ -465,6 +479,7 @@ mod tests {
         assert!(result.contains("def hello():\n"));
         assert!(result.contains(" print('hello')\n"));
         assert!(result.contains("```\n"));
-        assert!(result.contains("通常行"));
+        // 平文行の後に空行が挿入されていることを確認
+        assert!(result.contains("通常行\n\n"));
     }
 }
