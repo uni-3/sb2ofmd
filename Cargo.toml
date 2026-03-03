@@ -1,0 +1,15 @@
+[package]
+name = "sb2ofmd"
+version = "0.1.0"
+edition = "2021"
+description = "Convert Scrapbox JSON export to Obsidian markdown vault"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
+reqwest = { version = "=0.11.22", default-features = false, features = ["blocking", "rustls-tls"] }
+regex = "1"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+indicatif = "0.17"
