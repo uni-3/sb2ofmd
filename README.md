@@ -70,6 +70,12 @@ cargo run -- --input-file <JSONファイルのパス> --output-dir <出力ディ
 例:
 ```bash
 cargo run -- --input-file ../scraps.json --output-dir ../output_markdowns
+
+...
+📖 Reading JSON: scraps.json
+  Found 209 pages in my-scraps project (exported: 2026-02-25 08:29:39)
+⠠ [00:00:04] [██▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 15/209
+...
 ```
 
 ### コマンドラインオプション
